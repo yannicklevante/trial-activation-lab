@@ -1,0 +1,9 @@
+Chromium 158.0.8127.0
+101 Bank verbinden Bankverbindung fehlt
+102 Ersten Beleg hochladen Bank verbunden, Beleg fehlt
+103 Aktiviert Bank verbunden und Beleg vorhanden
+104 Unterdrückt Keine gültige Freigabe / nicht im Pilot
+105 Kontrollgruppe Kontrollgruppe erhält nur bestehendes Onboarding
+106 Unterdrückt Für diesen Schritt bereits freigegeben
+107 Abwarten Frühestens 24 Stunden nach Registrierung
+108 Fenster beendet Aktivierungsfenster von 7 Tagen beendet

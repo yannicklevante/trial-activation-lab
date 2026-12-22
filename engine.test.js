@@ -1,0 +1,11 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const {decide,cases,sample}=require('./engine');
+const expected=['BANK_DRAFT','RECEIPT_DRAFT','ACTIVATED','SUPPRESS','HOLDOUT','SUPPRESS','WAIT','EXPIRED'];
+cases.forEach((c,i)=>test(c.label,()=>assert.equal(decide(c.account,c.events).kind,expected[i])));
+test('Doppelte identische Event-ID ist idempotent',()=>{let c=cases[1];assert.equal(decide(c.account,[...c.events,c.events[1]]).kind,'RECEIPT_DRAFT')});
+test('Widersprüchliche Event-ID führt zur Prüfung',()=>{let c=cases[1];assert.equal(decide(c.account,[...c.events,{...c.events[1],type:'receipt_uploaded'}]).kind,'REVIEW')});
+test('Kein Kontakt ohne Freigabe',()=>{let c=sample('t',{contactAllowed:false});assert.equal(decide(c.account,c.events).kind,'SUPPRESS')});
+test('Zeitabstand bei vorherigem Entwurf',()=>{let c=sample('t',{},[['bank_linked',28],['draft_approved',8,'bank']]);assert.equal(decide(c.account,c.events).kind,'WAIT')});
+test('Aktivierungsstatus berücksichtigt Bank-Trennung',()=>{let c=sample('t',{},[['bank_linked',30],['receipt_uploaded',20],['bank_disconnected',3]]);assert.equal(decide(c.account,c.events).kind,'BANK_DRAFT')});
+test('Fehlerhafter Zeitstempel führt zur Prüfung',()=>{let c=cases[1];assert.equal(decide(c.account,[...c.events,{id:'bad',accountId:c.account.id,type:'bank_linked',at:'invalid'}]).kind,'REVIEW')});

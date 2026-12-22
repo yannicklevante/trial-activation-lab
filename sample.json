@@ -1,0 +1,4 @@
+[{"id":"a1","group":"A","age":800,"events":[[1,"bank_linked"],[168,"receipt_uploaded"]]},
+{"id":"a2","group":"A","age":400,"events":[[24,"receipt_uploaded"],[30,"bank_linked"]]},
+{"id":"b1","group":"B","age":720,"events":[[1,"bank_linked"],[30,"receipt_uploaded"],[210,"paid"]]},
+{"id":"b2","group":"B","age":80,"events":[]}]

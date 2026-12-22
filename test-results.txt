@@ -1,0 +1,26 @@
+✔ Mature windows, reverse order, exact boundary (2.48577ms)
+✔ No duplicate assignment (0.651192ms)
+✔ Disconnected before receipt (0.235726ms)
+✔ K-101 · Bank fehlt (2.54477ms)
+✔ K-102 · Beleg fehlt (0.383679ms)
+✔ K-103 · Aktiviert (0.239752ms)
+✔ K-104 · Abgemeldet (0.132791ms)
+✔ K-105 · Kontrollgruppe (0.170888ms)
+✔ K-106 · Entwurf bereits freigegeben (0.213291ms)
+✔ K-107 · Frische Registrierung (0.187994ms)
+✔ K-108 · Fenster abgelaufen (0.294885ms)
+✔ Doppelte identische Event-ID ist idempotent (0.419013ms)
+✔ Widersprüchliche Event-ID führt zur Prüfung (0.439513ms)
+✔ Kein Kontakt ohne Freigabe (0.252691ms)
+✔ Zeitabstand bei vorherigem Entwurf (0.313713ms)
+✔ Aktivierungsstatus berücksichtigt Bank-Trennung (0.249065ms)
+✔ Fehlerhafter Zeitstempel führt zur Prüfung (0.163938ms)
+✔ UI-Skript: acht Auswahlfälle und Ausführen (DOM-Testdouble) (8.143876ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 215.577175
